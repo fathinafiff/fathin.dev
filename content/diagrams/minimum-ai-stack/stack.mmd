@@ -1,0 +1,23 @@
+flowchart BT
+  subgraph L1["Level 1 · Easy: make it yours"]
+    direction LR
+    A["Model + API<br/><small>a wrapper, not a product</small>"]:::easy --> B["System prompt<br/><small>who, voice, scope</small>"]:::easy
+  end
+  subgraph L2["Level 2 · Medium: make it useful"]
+    direction LR
+    C["RAG<br/><small>answers from your docs</small>"]:::mid --> D["Tools via MCP<br/><small>now it's an agent</small>"]:::mid
+  end
+  subgraph L3["Level 3 · Hard: make it safe"]
+    direction LR
+    E["Access control<br/><small>RBAC + OAuth identity</small>"]:::hard --> F["Guardrails<br/><small>injection filter, PII mask</small>"]:::hard
+  end
+  subgraph L4["Level 4 · Production: make it last"]
+    direction LR
+    G["Cache + Router<br/><small>cut the token bill</small>"]:::prod --> H["Observability<br/><small>trace every step</small>"]:::prod --> I["Evals in CI<br/><small>guards everything below</small>"]:::gate
+  end
+  L1 --> L2 --> L3 --> L4
+  classDef easy fill:#bbf7d0,stroke:#111,stroke-width:2px
+  classDef mid fill:#4ade80,stroke:#111,stroke-width:2px
+  classDef hard fill:#fde68a,stroke:#111,stroke-width:2px
+  classDef prod fill:#cbd5e1,stroke:#111,stroke-width:2px
+  classDef gate fill:#111,color:#4ade80,stroke:#111,stroke-width:2px

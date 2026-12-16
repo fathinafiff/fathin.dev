@@ -1,0 +1,11 @@
+flowchart LR
+  CH["Change<br/><small>prompt, docs, tool, model</small>"]:::user --> EV{"Run evals"}:::gate
+  EV -- pass --> DEP["Deploy"]:::ok
+  EV -- fail --> BL["Blocked"]:::bad --> CH
+  DEP --> PROD["Production"]:::user
+  PROD -- "new failure found" --> NC["Add it as an eval case"]:::case --> EV
+  classDef user fill:#fff,stroke:#111,stroke-width:2px
+  classDef gate fill:#111,color:#4ade80,stroke:#111,stroke-width:2px
+  classDef ok fill:#4ade80,stroke:#111,stroke-width:2px
+  classDef bad fill:#fca5a5,stroke:#111,stroke-width:2px
+  classDef case fill:#fde68a,stroke:#111,stroke-width:2px

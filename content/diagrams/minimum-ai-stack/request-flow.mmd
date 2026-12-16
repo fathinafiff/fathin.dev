@@ -1,0 +1,22 @@
+flowchart TB
+  U["User message"]:::user
+  subgraph TRACE["Observability: one trace per request, every prompt + tool call logged"]
+    direction TB
+    IG["Input guard<br/><small>injection filter</small>"]:::guard --> C{"Cache<br/>hit?"}:::cache
+    C -- no --> RT{"Router"}:::cache
+    RT -- simple --> SM["Small model"]:::model
+    RT -- complex --> BM["Big model"]:::model
+    SM --> CTX
+    BM --> CTX["Context<br/><small>system prompt + RAG chunks + tools for this role</small>"]:::ctx
+    CTX <-->|"acts as the user (OAuth)"| T["MCP tools<br/><small>restart, ticket, page on-call</small>"]:::tool
+    CTX --> OG["Output guard<br/><small>mask PII</small>"]:::guard
+    C -- yes --> OG
+  end
+  U --> IG
+  OG --> R["Reply"]:::user
+  classDef user fill:#fff,stroke:#111,stroke-width:2px
+  classDef guard fill:#fde68a,stroke:#111,stroke-width:2px
+  classDef cache fill:#cbd5e1,stroke:#111,stroke-width:2px
+  classDef model fill:#111,color:#fff,stroke:#111,stroke-width:2px
+  classDef ctx fill:#bbf7d0,stroke:#111,stroke-width:2px
+  classDef tool fill:#166534,color:#fff,stroke:#111,stroke-width:2px

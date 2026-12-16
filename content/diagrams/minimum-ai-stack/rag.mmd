@@ -1,0 +1,14 @@
+flowchart TB
+  subgraph Ingest["1 · Once: ingest your documents"]
+    direction LR
+    D1["Contracts,<br/>policies, docs"]:::doc --> D2["Split into<br/>chunks"] --> D3["Embed each<br/>chunk"] --> V[("Vector DB")]:::db
+  end
+  subgraph Ask["2 · Every question: retrieve, then answer"]
+    direction LR
+    Q["User<br/>question"]:::user --> S["Search top-k<br/>similar chunks"] --> P["System prompt<br/>+ chunks<br/>+ question"] --> M["Model"]:::model --> R["Answer + source<br/><small>or 'I don't know'</small>"]:::user
+  end
+  Ingest -. "vector search" .-> Ask
+  classDef doc fill:#fde68a,stroke:#111,stroke-width:2px
+  classDef db fill:#4ade80,stroke:#111,stroke-width:2px
+  classDef user fill:#fff,stroke:#111,stroke-width:2px
+  classDef model fill:#111,color:#fff,stroke:#111,stroke-width:2px
