@@ -1,9 +1,15 @@
+import { PostGrid } from "@/components/post-card";
 import { getBlogPosts, getPost } from "@/data/blog";
+import { getAllPosts } from "@/data/posts";
 import { DATA } from "@/data/resume";
 import { formatDate } from "@/lib/utils";
 import type { Metadata } from "next";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();
@@ -65,6 +71,9 @@ export default async function Blog(
   if (!post) {
     notFound();
   }
+  const more = (await getAllPosts())
+    .filter((p) => p.href !== `/blog/${post.slug}`)
+    .slice(0, 4);
 
   return (
     <section id="blog">
@@ -90,6 +99,12 @@ export default async function Blog(
           }),
         }}
       />
+      <Link
+        href="/blog"
+        className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" /> back to blog
+      </Link>
       <h1 className="title font-medium text-2xl tracking-tighter max-w-[650px]">
         {post.metadata.title}
       </h1>
@@ -104,6 +119,14 @@ export default async function Blog(
         className="prose dark:prose-invert"
         dangerouslySetInnerHTML={{ __html: post.source }}
       ></article>
+      {more.length > 0 && (
+        <div className="mt-16 border-t pt-10">
+          <h2 className="mb-8 text-xl font-semibold tracking-tight">
+            More from {DATA.name}
+          </h2>
+          <PostGrid posts={more} />
+        </div>
+      )}
     </section>
   );
 }
