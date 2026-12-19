@@ -135,6 +135,25 @@ export default function Page() {
           ))}
         </div>
       </section>
+      <section id="press">
+        <div className="flex min-h-0 flex-col gap-y-3">
+          <BlurFade delay={BLUR_FADE_DELAY * 9}>
+            <h2 className="text-xl font-bold">Featured in</h2>
+          </BlurFade>
+          {DATA.press.map((item, id) => (
+            <BlurFade key={item.href} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
+              <ResumeCard
+                href={item.href}
+                logoUrl={item.logoUrl}
+                altText={item.outlet}
+                title={item.title}
+                subtitle={item.outlet}
+                period={item.date}
+              />
+            </BlurFade>
+          ))}
+        </div>
+      </section>
       <section id="projects">
         <div className="space-y-12 w-full py-12">
           <BlurFade delay={BLUR_FADE_DELAY * 11}>

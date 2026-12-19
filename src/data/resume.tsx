@@ -8,9 +8,9 @@ export const DATA = {
   location: "Aceh, Indonesia",
   locationLink: "https://www.google.com/maps/place/Aceh",
   description:
-    "indie founder and software engineer in my 20s. I build web and mobile products with AI at the core. shipping fast, learning in public, chasing freedom through products. very active on X.",
+    "AI founder and software engineer. Co-founder of SatuinChat and founder of Nightcoders Studio, building AI-powered products for businesses across Southeast Asia.",
   summary:
-    "I come from an engineering background, but I learned more by building real products than from any classroom.\n\nIn mid 2025, I quit my full time job to focus fully on freelancing and building my own products. Since then, I’ve been working on client projects while scaling SaaS products under Nightcoders.\n\nI care about:\n\n- building fast\n- keeping things simple\n- shipping software people actually use\n- no hype. no fake growth. just real work.",
+    "I come from an engineering background, but most of what I know came from building and shipping real products.\n\nIn mid 2025, I left my full-time job to focus on entrepreneurship, product development, and AI engineering. Today I co-found SatuinChat, lead Nightcoders Studio, and work on AI systems for companies across Indonesia, Malaysia, and Singapore.\n\nI care about:\n\n- building fast\n- keeping products simple\n- making AI useful and accessible for real businesses\n- shipping software people actually use\n- real work, clear outcomes, and sustainable growth.",
   avatarUrl: "/me.png",
   skills: [
     // Languages
@@ -94,43 +94,55 @@ export const DATA = {
 
   work: [
     {
-      company: "Nightcoders",
+      company: "SatuinChat",
+      href: "#",
+      badges: ["Current"],
+      location: "Indonesia · Remote",
+      title: "Co-Founder",
+      logoUrl: "/satuinchat.jpg",
+      start: "Jul 2026",
+      description:
+        "Building an AI-powered customer communication platform that helps businesses manage conversations across WhatsApp and other messaging channels from one workspace. SatuinChat helps teams respond faster, automate repetitive tasks, collaborate, and use AI across sales, customer service, and daily operations.",
+    },
+    {
+      company: "Nightcoders Studio",
       href: "https://nightcoders.studio",
       badges: ["Current"],
       location: "Remote",
       title: "Founder",
-      logoUrl: "/nightcoders.png",
-      start: "2024",
+      logoUrl: "/nightcoders.jpg",
+      start: "Jul 2024",
       description:
-        "I run a small tech studio focused on building modern web and mobile applications with strong AI integration. I build full stack products using Next.js, React Native, TypeScript, and Python, and design and ship AI features such as RAG systems, LLM workflows, and automation. I also run and scale internal SaaS products from zero to paying users, handling product, UI, backend, infrastructure, and deployment end to end.",
+        "Founded and scaled an AI-first development agency serving startups and companies. Developed modern AI workflows for rapid product planning, design, and launch, while building and scaling proprietary SaaS products alongside client services.",
     },
     {
-      company: "Upwork",
-      href: "https://upwork.com",
+      company: "PriceCal.co",
+      href: "#",
       badges: ["Current"],
-      location: "Remote",
-      title: "Software Engineer",
-      logoUrl: "/upwork.png",
-      start: "2024",
+      location: "Singapore · Remote",
+      title: "AI Engineer · Contract",
+      logoUrl: "/pricecal.jpg",
+      start: "Jun 2026",
       description:
-        "Currently focused on positioning my profile and offerings for global client work. This phase is used to sharpen proposal writing and project scoping, practice breaking down vague ideas into clear technical plans, and learn how to package AI and LLM features for real business use cases. Now actively focusing on landing the first long term projects and collaborations.",
+        "Working as an AI Engineer with PriceCal.co, a Singapore-based team.",
     },
     {
-      company: "Fastwork",
-      href: "https://fastwork.id",
-      badges: ["Current"],
-      location: "Remote",
-      title: "AI Engineer",
-      logoUrl: "/fastwork.png",
-      start: "2024",
+      company: "Jobtepi Ventures",
+      href: "#",
+      badges: [],
+      location: "Kajang, Malaysia · Remote",
+      title: "Founding Engineer · Full-time",
+      logoUrl: "/jobtepi.jpg",
+      start: "Oct 2025",
+      end: "Mar 2026",
       description:
-        "Worked on building and deploying AI powered features for internal and external applications. Integrated LLMs for content generation, summarization, and recommendations, built backend services in Python for scalable inference, and collaborated closely with frontend teams to ship AI features that feel simple and usable.",
+        "Worked as a founding engineer at Jobtepi Ventures.",
     },
     {
-      company: "Sejasa.com - Recommend Group",
+      company: "Recommend Group · Sejasa.com",
       href: "https://sejasa.com",
       badges: [],
-      location: "Remote",
+      location: "Jakarta, Indonesia",
       title: "AI Engineer",
       logoUrl: "/sejasa.png",
       start: "2023",
@@ -147,6 +159,22 @@ export const DATA = {
       logoUrl: "/usk.svg",
       // start: "2018",
       // end: "2023",
+    },
+  ],
+  press: [
+    {
+      title: "SatuInChat, Inovasi AI Asal Aceh untuk Permudah Layanan Bisnis melalui WhatsApp",
+      outlet: "RRI Sabang",
+      date: "Dec 2026",
+      href: "https://rri.co.id/sabang/iptek/2973163/satuinchat-inovasi-ai-asal-aceh-untuk-permudah-layanan-bisnis-melalui-whatsapp",
+      logoUrl: "/satuinchat.jpg",
+    },
+    {
+      title: "Anak Muda Aceh Hadirkan Inovasi AI untuk Menjawab Kebutuhan Dunia Usaha",
+      outlet: "RRI Sabang",
+      date: "Dec 2026",
+      href: "https://rri.co.id/sabang/iptek/2973147/anak-muda-aceh-hadirkan-inovasi-ai-untuk-menjawab-kebutuhan-dunia-usaha",
+      logoUrl: "/satuinchat.jpg",
     },
   ],
   projects: [
