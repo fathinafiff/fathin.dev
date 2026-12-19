@@ -95,7 +95,7 @@ export const DATA = {
   work: [
     {
       company: "SatuinChat",
-      href: "#",
+      href: "https://satuinchat.com",
       badges: ["Current"],
       location: "Indonesia · Remote",
       title: "Co-Founder",
@@ -117,7 +117,7 @@ export const DATA = {
     },
     {
       company: "PriceCal.co",
-      href: "#",
+      href: "https://pricecal.com",
       badges: ["Current"],
       location: "Singapore · Remote",
       title: "AI Engineer · Contract",
@@ -128,7 +128,7 @@ export const DATA = {
     },
     {
       company: "Jobtepi Ventures",
-      href: "#",
+      href: "https://jobtepi.my",
       badges: [],
       location: "Kajang, Malaysia · Remote",
       title: "Founding Engineer · Full-time",
