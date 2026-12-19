@@ -1,0 +1,141 @@
+---
+title: "I Had Never Designed Anything in 3D. AI Rebuilt My Broken Car Part From Phone Photos."
+author: "Fathin Afif"
+publishedAt: "2026-12-19"
+image: "/blog/outlander-cam/preview.png"
+summary: "A small plastic cam inside the tailgate latch of my 2012 Mitsubishi Outlander cracked. I sent Claude some photos and a ruler, went back and forth a few times, and ended up with a printable STL. Here is the whole conversation, and the file if you need it."
+---
+
+The tailgate of my 2012 Mitsubishi Outlander stopped behaving. When I opened up the latch, the reason was a small white plastic part, about the size of a coin, cracked straight through from its square hole.
+
+I have never opened a CAD program in my life. I don't know Fusion 360, I don't know OpenSCAD. But I had a phone, a ruler, and an AI agent (Claude, running in my terminal). So I tried.
+
+![The broken cam next to a ruler, the photo the AI measured from](/blog/outlander-cam/broken-part-ruler.jpg)
+
+**Need the file?** [Download the STL](/blog/outlander-cam/outlander_tailgate_cam.stl), or read on for how it was made and how to print it.
+
+# What I actually gave it
+
+Not a drawing. Not measurements. Just this:
+
+- 4 photos of the broken part, two of them with a ruler next to it
+- One sentence: *"I need this redesigned, it's the gear that opens the tailgate on an Outlander PX 2012, maybe there are references on the internet. We need the 3D design to print it again."*
+
+![The square socket side, cracked from its corners](/blog/outlander-cam/cracked-square-side.jpg)
+
+![The square socket side, with the ruler for scale](/blog/outlander-cam/square-side-ruler.jpg)
+
+![The round recess side, with the claw at the tail](/blog/outlander-cam/round-side.jpg)
+
+That was it. Everything below is the back and forth that followed. I wrote in Indonesian, so I translated my messages and shortened the AI's answers.
+
+# The conversation
+
+### Round 1: first model from photos
+
+**Me:** *Sends 4 photos.* Need this redesigned, it's the tailgate gear for an Outlander PX 2012. Need a 3D design to print.
+
+**AI:** Searched the web first. No 3D model or official drawing exists online, only the full latch assembly for around $340 to $450 (part 5808A135). So it measured from my photos instead: the ruler gave it about 14.5 pixels per millimeter. It wrote a small Python script that builds the part from parameters and exports an STL. First version: a teardrop shape, 24.7 × 15 × 6 mm, with a square socket on one side, a round recess on the other, and a hole through the middle.
+
+It also noticed the crack started at the corners of the square socket, so it rounded those corners on purpose. Then it listed what I still had to measure with a caliper: thickness, square size, hole size.
+
+### Round 2: where it goes
+
+**Me:** *Sends a photo of the whole latch assembly.* It goes in here.
+
+![The tailgate latch assembly the cam sits in (photo from a marketplace listing)](/blog/outlander-cam/latch-assembly.jpg)
+
+**AI:** Explained what the part most likely does: it sits on a square shaft, turns with the latch, and its tail pushes a small switch that tells the car whether the tailgate is closed. That changes what matters. The tail position decides when the switch clicks, so 1 or 2 mm off could mean a "door open" light that never goes away.
+
+### Round 3: "can I see it?"
+
+**Me:** Can you give me a screenshot, or where can I preview it?
+
+**AI:** Rendered three views of the model as an image, and told me I could press space on the STL file in Finder to spin it around in Quick Look. I didn't know macOS could do that.
+
+### Round 4: the square isn't fully square
+
+**Me:** *Sends a close-up.* The square side isn't fully square, there's a small hook bit.
+
+![The square socket with its small key notch](/blog/outlander-cam/square-socket.jpg)
+
+**AI:** Zoomed into the photo, found a small rectangular notch sticking out of one side of the square. It's a key, so the shaft only fits one way. Added it to the model (2 × 0.9 mm) and warned me that its direction decides where the tail points.
+
+### Round 5: "the shape is still wrong"
+
+**Me:** The shape is still not the same, the claw isn't right. Make sure it's correct.
+
+This is where it got interesting. Instead of guessing a shape again, it:
+
+1. Picked the photo where the part lies flat next to the ruler
+2. Separated the white part from the brown table by color, and traced its outline
+3. Measured the ruler ticks (about 14 px per mm) to turn pixels into millimeters
+4. Put the hole at the center and saved the outline as a list of points
+
+Then it drew the traced outline on top of my photo so I could check it:
+
+![The traced outline (cyan) drawn over the original photo. The dashed circle is the claw](/blog/outlander-cam/overlay.png)
+
+That is when the model stopped looking like a teardrop and started looking like the real part: a snail shape, with a hooked claw at the tail and a curve cut in under it.
+
+While it was working, I found a seller online making the same part in machined aluminum, listed for Grandis, Pajero and Outlander. I sent a screenshot.
+
+![A marketplace listing for the same part in machined aluminum, Rp285.000](/blog/outlander-cam/aluminum-listing.jpg)
+ The AI used it to confirm the claw is a hook, and kept following my plastic part where the two were different.
+
+### Round 6: it's shared across models
+
+**Me:** Looks like this part is the same on the Pajero, Grandis and Outlander. Maybe someone sells it, or there are more references online.
+
+**AI:** Searched again and found a "trunk lock lever" model on Cults3D listed for Outlander, Grandis, ASX and Pajero, for latch part **MR959620**, at about 17 × 26 × 8 mm. Our traced part was 16.3 × 25.6 mm. Almost the same. It also told me to search marketplaces by part number (MR959620 or 5808A135), not by car name.
+
+### Round 7: real numbers
+
+**Me:** *Sends a side photo.* The plate is 6 mm thick, and the claw looks about 2 mm taller, so 8 mm total.
+
+![Side view: the claw stands above the plate](/blog/outlander-cam/side-claw.jpg)
+
+**AI:** Changed two numbers, regenerated the STL, and checked the mesh was watertight. 25.6 × 16.3 × 8 mm. Same as that Cults3D listing.
+
+**Me:** Give me the final design.
+
+![Final model: round recess side, square socket side, and bottom view in mm](/blog/outlander-cam/preview.png)
+
+# What surprised me
+
+**I never touched a CAD program.** The "design" is a Python script with about 15 named numbers at the top: `THICK = 6.0`, `CLAW_H = 2.0`, `SQ = 7.6`. When something was wrong, I didn't drag vertices around. I said it in plain words, and a number changed.
+
+**It knew what it didn't know.** Every round ended with a list like "these are measured, these are guesses, measure these with a caliper." The thickness was marked as a guess until I gave it a real number.
+
+**It read my photos better than I did.** I never noticed the key notch was off-center, or that the crack started from the corners of the square. It caught both.
+
+**It searched for me, and was honest when it couldn't.** One site it found had an expired certificate and another blocked it. It told me so and asked me to check them myself, instead of pretending it had read them.
+
+**My part was the hard part.** Taking photos with a ruler, measuring with a caliper, saying "no, that's wrong." The AI did the geometry. I did the checking.
+
+# Download the STL
+
+Free for anyone with the same problem. It should fit the tailgate latch on the **2007 to 2012 Mitsubishi Outlander**, and likely the **Grandis and Pajero** that share latch **MR959620**. Compare it with your own part before you rely on it.
+
+- [outlander_tailgate_cam.stl](/blog/outlander-cam/outlander_tailgate_cam.stl): ready to print
+- [outlander-tailgate-cam.zip](/blog/outlander-cam/outlander-tailgate-cam.zip): STL plus the Python script and traced outline, if you need to change sizes
+
+| Part | Size |
+|---|---|
+| Overall | 25.6 × 16.3 × 8 mm |
+| Plate thickness | 6 mm |
+| Claw (knob at the tail) | ⌀6.6 mm, 2 mm above the plate |
+| Square socket | 7.6 mm (with ~0.2 mm clearance), 2.5 mm deep, key notch 2 × 1 mm |
+| Center hole | ⌀3.0 mm |
+| Round recess | ⌀6.9 mm, 1 mm deep |
+
+**How to print it**
+
+- Square socket side down, claw up. No supports needed.
+- PETG, ABS/ASA or nylon. **Not PLA**: a car interior gets hot, and PLA softens.
+- 100% infill, 5+ perimeters, 0.12 to 0.16 mm layers so the hook curve is smooth.
+- Print one in cheap PLA first, just to check how it fits on the shaft.
+
+**To change a size**, edit the numbers at the top of `outlander_cam.py` and run it (needs `pip install manifold3d numpy`). If your part measures bigger or smaller overall, change `SCALE` and the whole outline follows.
+
+Heads up: the square socket size and the direction of its key notch came from photos, not a caliper. If your test print doesn't sit right on the shaft, those are the two numbers to adjust.
